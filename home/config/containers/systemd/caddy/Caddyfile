@@ -81,6 +81,10 @@ share.guirao.net {
 	reverse_proxy 127.0.0.1:53842
 }
 
+search.guirao.net {
+	import private 7777
+}
+
 calibre.guirao.net {
 	import private 8083
 }

@@ -18,6 +18,7 @@ Environment=PAPERLESS_URL=https://docs.guirao.net
 Environment=PAPERLESS_OCR_LANGUAGE=deu+eng
 Environment=PAPERLESS_DATE_PARSER_LANGUAGES=de+en
 Environment=PAPERLESS_CONSUMER_DISABLE=1
+Environment=PAPERLESS_AI_LLM_EXTRA_PARAMS='{"reasoning_effort":"none"}'
 EnvironmentFile=%E/paperless/env
 Volume=%S/paperless/data:/usr/src/paperless/data:Z
 Volume=/%S/paperless/media:/usr/src/paperless/media:Z

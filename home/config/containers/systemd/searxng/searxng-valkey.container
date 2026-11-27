@@ -1,0 +1,21 @@
+# vim: ft=systemd
+
+[Unit]
+Description=Valkey
+
+[Container]
+Pod=searxng.pod
+ContainerName=searxng-valkey
+Image=docker.io/valkey/valkey:9-alpine
+HealthCmd="/usr/local/bin/valkey-cli ping || exit 1"
+HealthStartPeriod=30s
+HealthInterval=10s
+HealthTimeout=5s
+HealthRetries=5
+Notify=healthy
+Exec=valkey-server --save 300 1 --save 60 1000 --loglevel warning
+Volume=%S/searxng/valkey:/data:Z
+Label="io.containers.autoupdate=registry"
+
+[Service]
+Restart=always

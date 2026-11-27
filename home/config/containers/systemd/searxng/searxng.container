@@ -1,0 +1,24 @@
+# vim: ft=systemd
+
+[Unit]
+Description=SearXNG
+Requires=searxng-valkey.service
+After=searxng-valkey.service
+BindsTo=searxng-valkey.service
+PartOf=searxng-valkey.service
+
+[Container]
+Pod=searxng.pod
+ContainerName=searxng
+Image=docker.io/searxng/searxng:latest
+Environment=TZ=Europe/Berlin
+EnvironmentFile=%E/searxng/env
+Volume=%E/searxng:/etc/searxng:Z
+Volume=%S/searxng:/var/cache/searxng:Z
+Label="io.containers.autoupdate=registry"
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

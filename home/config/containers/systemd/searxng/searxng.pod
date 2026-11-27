@@ -1,0 +1,12 @@
+# vim: ft=systemd
+
+[Unit]
+Description=SearXNG
+
+[Pod]
+PodName=searxng
+PublishPort=7777:8080
+UserNS=keep-id:uid=1000,gid=1000
+
+[Install]
+WantedBy=default.target
