@@ -1,0 +1,20 @@
+# vim: ft=systemd
+
+[Unit]
+Description=Explainer server
+
+[Container]
+ContainerName=explainer
+Image=ghcr.io/funk66/explainer:latest
+Environment=EXPLAINER_CONFIG=/etc/explainer.json
+EnvironmentFile=%E/explainer/env
+Volume=%E/explainer/config.json:/etc/explainer.json:ro
+Volume=%S/explainer:/data/:Z
+PublishPort=8888:8080
+Label="io.containers.autoupdate=registry"
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

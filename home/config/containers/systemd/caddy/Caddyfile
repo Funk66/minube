@@ -85,6 +85,10 @@ search.guirao.net {
 	import private 7777
 }
 
+explainer.guirao.net {
+	import private 8888
+}
+
 calibre.guirao.net {
 	import private 8083
 }
