@@ -183,7 +183,6 @@ data "aws_iam_policy_document" "office" {
     resources = [
       "${aws_s3_bucket.backups.arn}/dawarich/*",
       "${aws_s3_bucket.backups.arn}/immich/*",
-      "${aws_s3_bucket.backups.arn}/stalwart/*",
     ]
   }
 
@@ -205,7 +204,6 @@ data "aws_iam_policy_document" "office" {
       variable = "s3:prefix"
       values = [
         "dawarich/*",
-        "stalwart/*",
       ]
     }
   }
@@ -281,6 +279,21 @@ data "aws_iam_policy_document" "stalwart" {
 
     resources = [
       "arn:aws:route53:::change/*",
+    ]
+  }
+
+  statement {
+    sid    = "GetPutBackup"
+    effect = "Allow"
+
+    actions = [
+      "s3:GetObject",
+      "s3:GetObjectVersion",
+      "s3:PutObject",
+    ]
+
+    resources = [
+      "${aws_s3_bucket.backups.arn}/stalwart/*",
     ]
   }
 }
