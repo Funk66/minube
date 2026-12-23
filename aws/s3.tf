@@ -20,6 +20,9 @@ resource "aws_s3_bucket_lifecycle_configuration" "backups_lifecycle" {
     expiration {
       days = 30
     }
+    noncurrent_version_expiration {
+      noncurrent_days = 35
+    }
   }
   rule {
     id     = "Dawarich"
@@ -30,6 +33,9 @@ resource "aws_s3_bucket_lifecycle_configuration" "backups_lifecycle" {
     expiration {
       days = 30
     }
+    noncurrent_version_expiration {
+      noncurrent_days = 35
+    }
   }
   rule {
     id     = "Immich"
@@ -39,6 +45,9 @@ resource "aws_s3_bucket_lifecycle_configuration" "backups_lifecycle" {
     }
     expiration {
       days = 30
+    }
+    noncurrent_version_expiration {
+      noncurrent_days = 35
     }
   }
   rule {
