@@ -6,7 +6,7 @@ After=network-online.target
 Wants=network-online.target
 
 [Container]
-Image=localhost/academy:latest
+Image=ghcr.io/funk66/academy:latest
 ContainerName=academy
 PublishPort=8181:8181
 Volume=%S/academy:/content:ro
