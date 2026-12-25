@@ -18,7 +18,7 @@ Environment=POSTGRES_USER=coder
 Environment=POSTGRES_DB=coder
 EnvironmentFile=%E/coder/env
 Volume=coder_data:/var/lib/postgresql/data:Z
-HealthCmd=pg_isready -U username -d coder
+HealthCmd=pg_isready -U coder -d coder
 HealthInterval=5s
 HealthTimeout=5s
 HealthRetries=5
