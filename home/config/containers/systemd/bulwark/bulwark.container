@@ -7,6 +7,7 @@ Description=Bulwark email
 ContainerName=bulwark
 Image=ghcr.io/bulwarkmail/webmail:latest
 Environment=JMAP_SERVER_URL=https://mail.guirao.net
+Environment=BULWARK_UPDATE_CHECK=off
 EnvironmentFile=%E/bulwark/env
 UserNS=keep-id:uid=1001,gid=65533
 Volume=%S/bulwark/data:/app/data:Z
