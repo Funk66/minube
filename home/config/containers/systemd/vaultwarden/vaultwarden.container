@@ -1,0 +1,27 @@
+# vim: ft=systemd
+
+[Unit]
+Description=Vaultwarden password manager
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+ContainerName=vaultwarden
+Image=ghcr.io/dani-garcia/vaultwarden:latest
+EnvironmentFile=%E/vaultwarden/env
+PublishPort=127.0.0.1:8222:80/tcp
+Volume=%S/vaultwarden:/data:Z
+HealthCmd=/healthcheck.sh
+HealthStartPeriod=30s
+HealthInterval=30s
+HealthTimeout=5s
+HealthRetries=3
+NoNewPrivileges=true
+Label="io.containers.autoupdate=registry"
+
+[Service]
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

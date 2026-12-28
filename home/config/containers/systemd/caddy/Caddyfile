@@ -81,6 +81,13 @@ share.guirao.net {
 	reverse_proxy 127.0.0.1:53842
 }
 
+vault.guirao.net {
+	log {
+		output file /var/log/caddy/vaultwarden.log
+	}
+	reverse_proxy 127.0.0.1:8222
+}
+
 search.guirao.net {
 	import private 7777
 }
