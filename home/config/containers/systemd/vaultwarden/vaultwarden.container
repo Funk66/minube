@@ -10,6 +10,7 @@ ContainerName=vaultwarden
 Image=ghcr.io/dani-garcia/vaultwarden:latest
 EnvironmentFile=%E/vaultwarden/env
 PublishPort=127.0.0.1:8222:80/tcp
+PublishPort=100.100.200.200:8222:80/tcp
 Volume=%S/vaultwarden:/data:Z
 HealthCmd=/healthcheck.sh
 HealthStartPeriod=30s

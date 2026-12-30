@@ -93,3 +93,19 @@ resource "aws_route53_record" "google_record" {
     "google-site-verification=jm-wNSxSnrlZD5TeJzZMYOIsa8AdIDRNX9TKuAX0h5c"
   ]
 }
+
+resource "aws_route53_record" "vault_a" {
+  name    = "vault.${aws_route53_zone.zone.name}"
+  zone_id = aws_route53_zone.zone.zone_id
+  type    = "A"
+  ttl     = 300
+  records = ["192.168.100.100"]
+}
+
+resource "aws_route53_record" "docs_a" {
+  name    = "docs.${aws_route53_zone.zone.name}"
+  zone_id = aws_route53_zone.zone.zone_id
+  type    = "A"
+  ttl     = 300
+  records = ["192.168.100.100"]
+}

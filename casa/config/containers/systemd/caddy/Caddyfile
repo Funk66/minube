@@ -1,0 +1,35 @@
+# vim: set ft=caddy:
+
+{
+	email admin@guirao.net
+	admin :2019
+	log {
+		output stdout
+	}
+}
+
+(private) {
+	tls /data/letsencrypt/live/casa-guirao.net/fullchain.pem /data/letsencrypt/live/casa-guirao.net/privkey.pem
+
+	@allowed remote_ip 192.168.100.0/24 100.64.0.0/10
+
+	handle @allowed {
+		reverse_proxy 100.100.200.200:{args[0]}
+	}
+
+	handle {
+		respond "Forbidden" 403
+	}
+}
+
+vault.guirao.net {
+	import private 8222
+}
+
+docs.guirao.net {
+	import private 8000
+}
+
+http://, https:// {
+	abort
+}

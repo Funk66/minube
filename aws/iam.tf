@@ -318,6 +318,32 @@ resource "aws_iam_access_key" "stalwart_key" {
 
 data "aws_iam_policy_document" "casa" {
   statement {
+    sid    = "ListHostedZones"
+    effect = "Allow"
+
+    actions = [
+      "route53:ListHostedZones",
+    ]
+
+    resources = [
+      "*",
+    ]
+  }
+
+  statement {
+    sid    = "GetHostedZone"
+    effect = "Allow"
+
+    actions = [
+      "route53:GetHostedZone",
+    ]
+
+    resources = [
+      aws_route53_zone.zone.arn,
+    ]
+  }
+
+  statement {
     sid    = "ListRecordSets"
     effect = "Allow"
 
@@ -331,7 +357,31 @@ data "aws_iam_policy_document" "casa" {
   }
 
   statement {
-    sid    = "WriteRecordSets"
+    sid    = "WriteAcmeChallengeRecords"
+    effect = "Allow"
+
+    actions = [
+      "route53:ChangeResourceRecordSets",
+    ]
+
+    resources = [
+      aws_route53_zone.zone.arn,
+    ]
+
+    condition {
+      test     = "StringEquals"
+      variable = "route53:ChangeResourceRecordSetsNormalizedRecordNames"
+      values = [
+        "_acme-challenge.vault.${aws_route53_zone.zone.name}",
+        "_acme-challenge.vault.${aws_route53_zone.zone.name}.",
+        "_acme-challenge.docs.${aws_route53_zone.zone.name}",
+        "_acme-challenge.docs.${aws_route53_zone.zone.name}.",
+      ]
+    }
+  }
+
+  statement {
+    sid    = "WriteCasaRecord"
     effect = "Allow"
 
     actions = [
@@ -347,8 +397,22 @@ data "aws_iam_policy_document" "casa" {
       variable = "route53:ChangeResourceRecordSetsNormalizedRecordNames"
       values = [
         "casa.${aws_route53_zone.zone.name}",
+        "casa.${aws_route53_zone.zone.name}.",
       ]
     }
+  }
+
+  statement {
+    sid    = "GetChange"
+    effect = "Allow"
+
+    actions = [
+      "route53:GetChange",
+    ]
+
+    resources = [
+      "arn:aws:route53:::change/*",
+    ]
   }
 }
 
