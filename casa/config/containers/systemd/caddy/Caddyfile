@@ -22,6 +22,10 @@
 	}
 }
 
+http://vault.guirao.net, http://docs.guirao.net {
+	redir https://{host}{uri} permanent
+}
+
 vault.guirao.net {
 	import private 8222
 }
